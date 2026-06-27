@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مكتب إيمان ميرداش - تأسيس شركات وخدمات محاسبية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#1a5276;--secondary:#2980b9;--gold:#d4a017;--gold-light:#f4d03f;--dark:#0c2461;--light:#f8f9fa;--glass:rgba(255,255,255,0.08)}
+body{font-family:'Cairo',sans-serif;background:var(--dark);color:#fff;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+
+/* Animated Background */
+#bgCanvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+/* Navbar */
+.navbar{position:fixed;top:0;width:100%;padding:1rem 3rem;display:flex;justify-content:space-between;align-items:center;z-index:100;background:rgba(12,36,97,0.9);backdrop-filter:blur(15px);border-bottom:1px solid rgba(212,160,23,0.2);transition:all 0.3s}
+.nav-logo{font-size:1.5rem;font-weight:800;color:var(--gold);text-shadow:0 0 15px rgba(212,160,23,0.3)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:#ddd;font-weight:500;transition:all 0.3s;position:relative}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a::after{content:'';position:absolute;bottom:-5px;right:0;width:0;height:2px;background:var(--gold);transition:width 0.3s}
+.nav-links a:hover::after{width:100%}
+
+/* Hero */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:2rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:radial-gradient(ellipse at center,rgba(26,82,118,0.4) 0%,rgba(12,36,97,0.9) 70%)}
+.hero-content{position:relative;z-index:2;animation:fadeInUp 1s ease}
+.hero-badge{display:inline-block;padding:8px 20px;border:1px solid var(--gold);border-radius:30px;font-size:0.85rem;color:var(--gold);margin-bottom:1.5rem;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(212,160,23,0.4)}50%{box-shadow:0 0 0 10px rgba(212,160,23,0)}}
+.hero h1{font-size:3.5rem;font-weight:900;margin-bottom:0.5rem;background:linear-gradient(135deg,#fff 30%,var(--gold-light) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:fadeInUp 1s ease 0.2s both}
+.hero h2{font-size:1.4rem;color:#bbb;font-weight:400;margin-bottom:2rem;animation:fadeInUp 1s ease 0.4s both}
+.hero-btn{display:inline-block;padding:14px 40px;background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--dark);font-weight:700;font-size:1.1rem;border-radius:50px;transition:all 0.3s;animation:fadeInUp 1s ease 0.6s both;box-shadow:0 5px 25px rgba(212,160,23,0.3)}
+.hero-btn:hover{transform:translateY(-3px);box-shadow:0 8px 35px rgba(212,160,23,0.5)}
+
+/* Sections */
+section{position:relative;z-index:2;padding:5rem 2rem}
+.section-title{text-align:center;font-size:2.2rem;font-weight:800;margin-bottom:1rem;color:var(--gold)}
+.section-sub{text-align:center;color:#aaa;margin-bottom:3rem;font-size:1rem}
+
+/* Services */
+.services{background:rgba(0,0,0,0.2)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;max-width:1100px;margin:0 auto}
+.service-card{background:var(--glass);border:1px solid rgba(212,160,23,0.15);border-radius:16px;padding:2.5rem 2rem;text-align:center;transition:all 0.4s;position:relative;overflow:hidden}
+.service-card:hover{transform:translateY(-8px);border-color:var(--gold);box-shadow:0 15px 40px rgba(212,160,23,0.15)}
+.service-card::before{content:'';position:absolute;top:-50%;right:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(212,160,23,0.05) 0%,transparent 50%);transition:all 0.5s}
+.service-card:hover::before{top:-30%;right:-30%}
+.service-icon{font-size:3rem;margin-bottom:1rem}
+.service-card h3{font-size:1.2rem;margin-bottom:0.8rem;color:var(--gold-light)}
+.service-card p{color:#bbb;font-size:0.9rem;line-height:1.8}
+
+/* Stats */
+.stats{display:flex;justify-content:center;gap:4rem;flex-wrap:wrap;padding:3rem 0}
+.stat{text-align:center}
+.stat-num{font-size:2.5rem;font-weight:900;color:var(--gold)}
+.stat-label{color:#aaa;font-size:0.9rem;margin-top:5px}
+
+/* Contact Form */
+.contact{background:rgba(0,0,0,0.3)}
+.form-container{max-width:650px;margin:0 auto;background:var(--glass);border:1px solid rgba(212,160,23,0.15);border-radius:20px;padding:3rem;backdrop-filter:blur(10px)}
+.form-group{margin-bottom:1.5rem}
+.form-group label{display:block;margin-bottom:0.5rem;color:var(--gold-light);font-weight:600;font-size:0.9rem}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:12px 16px;background:rgba(255,255,255,0.05);border:1px solid rgba(212,160,23,0.2);border-radius:10px;color:#fff;font-family:'Cairo',sans-serif;font-size:1rem;transition:all 0.3s}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 15px rgba(212,160,23,0.1)}
+.form-group textarea{height:120px;resize:vertical}
+.form-group select option{background:var(--dark);color:#fff}
+.submit-btn{width:100%;padding:14px;background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--dark);font-weight:700;font-size:1.1rem;border:none;border-radius:10px;cursor:pointer;transition:all 0.3s;font-family:'Cairo',sans-serif}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(212,160,23,0.4)}
+.success-msg{display:none;text-align:center;padding:2rem;color:var(--gold);font-size:1.2rem;font-weight:700}
+
+/* Contact Info */
+.contact-info{max-width:650px;margin:2rem auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.5rem}
+.info-card{text-align:center;padding:1.5rem;background:var(--glass);border-radius:12px;border:1px solid rgba(212,160,23,0.1);transition:all 0.3s}
+.info-card:hover{border-color:var(--gold)}
+.info-icon{font-size:1.8rem;margin-bottom:0.5rem}
+.info-card p{color:#ccc;font-size:0.85rem}
+.info-card a{color:var(--gold-light)}
+
+/* Footer */
+.footer{text-align:center;padding:2rem;color:#666;font-size:0.8rem;border-top:1px solid rgba(212,160,23,0.1)}
+
+/* Animations */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{opacity:0;transform:translateY(30px);transition:all 0.8s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+/* Mobile */
+@media(max-width:768px){
+  .hero h1{font-size:2.2rem}
+  .hero h2{font-size:1rem}
+  .navbar{padding:1rem}
+  .nav-links{gap:1rem;font-size:0.85rem}
+  .stats{gap:2rem}
+  .form-container{padding:2rem 1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- Particles -->
+<canvas id="bgCanvas"></canvas>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-logo">EM | مكتب إيمان</div>
+  <ul class="nav-links">
+    <li><a href="#home">الرئيسية</a></li>
+    <li><a href="#services">الخدمات</a></li>
+    <li><a href="#contact">تواصل معنا</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-badge">✦ مكتب محاسبة وخدمات قانونية ✦</div>
+    <h1>إيمان ميرداش أحمد محمد</h1>
+    <h2>تأسيس شركات • إقرارات ضريبية • خدمات محاسبية متكاملة</h2>
+    <a href="#contact" class="hero-btn">احجز استشارتك الآن</a>
+  </div>
+</section>
+
+<!-- Stats -->
+<div class="stats fade-in">
+  <div class="stat"><div class="stat-num" data-target="15">0</div><div class="stat-label">سنة خبرة+</div></div>
+  <div class="stat"><div class="stat-num" data-target="500">0</div><div class="stat-label">عميل سعيد+</div></div>
+  <div class="stat"><div class="stat-num" data-target="200">0</div><div class="stat-label">شركة تم تأسيسها+</div></div>
+  <div class="stat"><div class="stat-num" data-target="1000">0</div><div class="stat-label">إقرار ضريبي+</div></div>
+</div>
+
+<!-- Services -->
+<section class="services" id="services">
+  <h2 class="section-title fade-in">خدماتنا</h2>
+  <p class="section-sub fade-in">نقدم حلول محاسبية وقانونية شاملة لأعمالك</p>
+  <div class="services-grid">
+    <div class="service-card fade-in"><div class="service-icon">🏢</div><h3>تأسيس الشركات</h3><p>تأسيس جميع أنواع الشركات (ذات مسؤولية محدودة، تضامنية، فردية) مع استخراج كافة التراخيص والسجلات</p></div>
+    <div class="service-card fade-in"><div class="service-icon">📋</div><h3>الإقرارات الضريبية</h3><p>إعداد وتقديم الإقرارات الضريبية الشهرية والسنوية وإقرارات القيمة المضافة</p></div>
+    <div class="service-card fade-in"><div class="service-icon">📊</div><h3>المحاسبة والمراجعة</h3><p>إمساك الدفاتر المحاسبية وإعداد القوائم المالية والميزانيات للشركات</p></div>
+    <div class="service-card fade-in"><div class="service-icon">📝</div><h3>عقود التعديل والتأسيس</h3><p>إعداد عقود تعديل الشركات، بيع وشراء الحصص، ومحاضر الجمعيات العمومية</p></div>
+    <div class="service-card fade-in"><div class="service-icon">🛂</div><h3>التأشيرات والإقامات</h3><p>استخراج وتجديد التأشيرات وتصاريح العمل والإقامات</p></div>
+    <div class="service-card fade-in"><div class="service-icon">💼</div><h3>دراسات الجدوى</h3><p>إعداد دراسات جدوى اقتصادية شاملة للمشروعات الجديدة</p></div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+  <h2 class="section-title fade-in">تواصل معنا</h2>
+  <p class="section-sub fade-in">سجّل طلبك وهنتواصل معاك في أقرب وقت</p>
+  
+  <div class="form-container fade-in">
+    <form id="contactForm" onsubmit="submitForm(event)">
+      <div class="form-group">
+        <label>الاسم الكامل</label>
+        <input type="text" id="fname" placeholder="اكتب اسمك هنا..." required>
+      </div>
+      <div class="form-group">
+        <label>رقم الهاتف</label>
+        <input type="tel" id="fphone" placeholder="01xxxxxxxxx" required>
+      </div>
+      <div class="form-group">
+        <label>البريد الإلكتروني</label>
+        <input type="email" id="femail" placeholder="example@email.com">
+      </div>
+      <div class="form-group">
+        <label>نوع الخدمة المطلوبة</label>
+        <select id="fservice" required>
+          <option value="">اختر الخدمة...</option>
+          <option value="تأسيس شركة">تأسيس شركة</option>
+          <option value="إقرار ضريبي">إقرار ضريبي</option>
+          <option value="قيمة مضافة">قيمة مضافة</option>
+          <option value="عقد تعديل">عقد تعديل شركة</option>
+          <option value="تأشيرات">تأشيرات وإقامات</option>
+          <option value="دراسة جدوى">دراسة جدوى</option>
+          <option value="محاسبة">محاسبة ومراجعة</option>
+          <option value="أخرى">خدمة أخرى</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>تفاصيل الطلب</label>
+        <textarea id="fdetails" placeholder="اكتب تفاصيل طلبك هنا..."></textarea>
+      </div>
+      <button type="submit" class="submit-btn">إرسال الطلب ➤</button>
+    </form>
+    <div class="success-msg" id="successMsg">✓ تم إرسال طلبك بنجاح!<br>سنتواصل معك قريباً</div>
+  </div>
+
+  <div class="contact-info fade-in">
+    <div class="info-card"><div class="info-icon">📞</div><p><a href="tel:+201111174622">01111174622</a></p></div>
+    <div class="info-card"><div class="info-icon">✉️</div><p><a href="mailto:eman.merdash4@gmail.com">eman.merdash4@gmail.com</a></p></div>
+    <div class="info-card"><div class="info-icon">💬</div><p><a href="https://wa.me/201111174622" target="_blank">واتساب</a></p></div>
+  </div>
+</section>
+
+<!-- Footer -->
+<div class="footer">
+  <p>© 2026 مكتب إيمان ميرداش - جميع الحقوق محفوظة</p>
+</div>
+
+<script>
+// Animated Background Canvas
+(function(){
+var canvas=document.getElementById('bgCanvas');
+var ctx=canvas.getContext('2d');
+var W,H,mouseX=0,mouseY=0,nodes=[],waves=[];
+
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;createNodes();}
+window.addEventListener('resize',resize);
+resize();
+
+document.addEventListener('mousemove',function(e){mouseX=e.clientX;mouseY=e.clientY;});
+
+function createNodes(){
+  nodes=[];
+  var count=Math.min(Math.floor(W*H/12000),100);
+  for(var i=0;i<count;i++){
+    nodes.push({
+      x:Math.random()*W,y:Math.random()*H,
+      vx:(Math.random()-0.5)*0.6,vy:(Math.random()-0.5)*0.6,
+      size:Math.random()*3+1,
+      opacity:Math.random()*0.4+0.2,
+      hue:35+Math.random()*20
+    });
+  }
+  // Flowing waves
+  waves=[];
+  for(var i=0;i<4;i++){
+    waves.push({y:H*0.2+i*H*0.2,amp:30+Math.random()*40,freq:0.003+Math.random()*0.002,speed:0.3+Math.random()*0.4,phase:Math.random()*6.28,opacity:0.03+Math.random()*0.03});
+  }
+}
+
+function animate(){
+  requestAnimationFrame(animate);
+  ctx.clearRect(0,0,W,H);
+  var t=Date.now()*0.001;
+
+  // Draw flowing waves
+  for(var w=0;w<waves.length;w++){
+    var wave=waves[w];
+    ctx.beginPath();
+    ctx.moveTo(0,wave.y);
+    for(var x=0;x<W;x+=5){
+      var y=wave.y+Math.sin(x*wave.freq+t*wave.speed+wave.phase)*wave.amp+Math.sin(x*wave.freq*2+t*0.7)*wave.amp*0.3;
+      ctx.lineTo(x,y);
+    }
+    ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();
+    ctx.fillStyle='rgba(212,160,23,'+wave.opacity+')';
+    ctx.fill();
+  }
+
+  // Update & draw nodes
+  for(var i=0;i<nodes.length;i++){
+    var n=nodes[i];
+    // Mouse repulsion (push away)
+    var dx=n.x-mouseX,dy=n.y-mouseY;
+    var dist=Math.sqrt(dx*dx+dy*dy);
+    if(dist<150&&dist>1){
+      n.vx+=dx/dist*0.15;
+      n.vy+=dy/dist*0.15;
+    }
+    // Speed limit
+    var spd=Math.sqrt(n.vx*n.vx+n.vy*n.vy);
+    if(spd>1.5){n.vx*=0.95;n.vy*=0.95;}
+    // Move
+    n.x+=n.vx;n.y+=n.vy;
+    // Friction
+    n.vx*=0.99;n.vy*=0.99;
+    // Bounds
+    if(n.x<0){n.x=0;n.vx*=-0.5;}if(n.x>W){n.x=W;n.vx*=-0.5;}
+    if(n.y<0){n.y=0;n.vy*=-0.5;}if(n.y>H){n.y=H;n.vy*=-0.5;}
+    // Draw node (diamond shape)
+    ctx.save();
+    ctx.translate(n.x,n.y);
+    ctx.rotate(t+i);
+    ctx.fillStyle='hsla('+n.hue+',70%,55%,'+n.opacity+')';
+    ctx.beginPath();
+    ctx.moveTo(0,-n.size);ctx.lineTo(n.size,0);ctx.lineTo(0,n.size);ctx.lineTo(-n.size,0);
+    ctx.closePath();ctx.fill();
+    ctx.restore();
+  }
+
+  // Draw connections (golden lines)
+  for(var i=0;i<nodes.length;i++){
+    for(var j=i+1;j<nodes.length;j++){
+      var dx2=nodes[i].x-nodes[j].x;
+      var dy2=nodes[i].y-nodes[j].y;
+      var d=Math.sqrt(dx2*dx2+dy2*dy2);
+      if(d<120){
+        ctx.beginPath();
+        ctx.moveTo(nodes[i].x,nodes[i].y);
+        ctx.lineTo(nodes[j].x,nodes[j].y);
+        ctx.strokeStyle='rgba(212,160,23,'+(0.12*(1-d/120))+')';
+        ctx.lineWidth=0.6;
+        ctx.stroke();
+      }
+    }
+  }
+
+  // Glowing circles near mouse
+  if(mouseX>0&&mouseY>0){
+    var grad=ctx.createRadialGradient(mouseX,mouseY,0,mouseX,mouseY,100);
+    grad.addColorStop(0,'rgba(212,160,23,0.06)');
+    grad.addColorStop(1,'transparent');
+    ctx.fillStyle=grad;
+    ctx.fillRect(mouseX-100,mouseY-100,200,200);
+  }
+}
+animate();
+})();
+
+// Scroll animations
+var fades=document.querySelectorAll('.fade-in');
+var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');}});},{threshold:0.1});
+fades.forEach(function(el){obs.observe(el);});
+
+// Counter animation
+var counted=false;
+window.addEventListener('scroll',function(){
+  if(counted)return;
+  var stats=document.querySelector('.stats');
+  var rect=stats.getBoundingClientRect();
+  if(rect.top<window.innerHeight*0.8){
+    counted=true;
+    document.querySelectorAll('.stat-num').forEach(function(el){
+      var target=parseInt(el.getAttribute('data-target'));
+      var step=Math.ceil(target/60);
+      var current=0;
+      var timer=setInterval(function(){
+        current+=step;if(current>=target){current=target;clearInterval(timer);}
+        el.textContent=current+'+';
+      },30);
+    });
+  }
+});
+
+// Form submission
+function submitForm(e){
+  e.preventDefault();
+  // In real deployment, this would send to a server/email
+  var name=document.getElementById('fname').value;
+  var phone=document.getElementById('fphone').value;
+  var email=document.getElementById('femail').value;
+  var service=document.getElementById('fservice').value;
+  var details=document.getElementById('fdetails').value;
+  
+  // Send via WhatsApp as fallback
+  var msg='طلب جديد من الموقع:%0A';
+  msg+='الاسم: '+name+'%0A';
+  msg+='التليفون: '+phone+'%0A';
+  msg+='الإيميل: '+email+'%0A';
+  msg+='الخدمة: '+service+'%0A';
+  msg+='التفاصيل: '+details;
+  
+  // Show success then redirect to WhatsApp
+  document.getElementById('contactForm').style.display='none';
+  document.getElementById('successMsg').style.display='block';
+  
+  setTimeout(function(){
+    window.open('https://wa.me/201111174622?text='+msg,'_blank');
+  },1500);
+}
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    e.preventDefault();
+    document.querySelector(this.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
