@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مكتب إيمان ميرداش - تأسيس شركات وخدمات محاسبية</title>
+<title>الدمرداش للمحاسبة والاستشارات المهنية</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -24,8 +24,19 @@ a{text-decoration:none;color:inherit}
 .nav-links a:hover::after{width:100%}
 
 /* Hero */
-.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:2rem;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:radial-gradient(ellipse at center,rgba(26,82,118,0.4) 0%,rgba(12,36,97,0.9) 70%)}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:2rem;position:relative;overflow:hidden;background:linear-gradient(-45deg,rgba(12,36,97,0.5),rgba(26,82,118,0.5),rgba(10,61,98,0.5),rgba(30,55,153,0.5),rgba(12,36,97,0.5));background-size:400% 400%;animation:heroGradient 12s ease infinite}
+@keyframes heroGradient{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.hero::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:radial-gradient(ellipse at 30% 20%,rgba(212,160,23,0.25) 0%,transparent 50%),radial-gradient(ellipse at 70% 80%,rgba(41,128,185,0.25) 0%,transparent 50%);animation:heroPulse 6s ease-in-out infinite alternate}
+@keyframes heroPulse{0%{opacity:0.6;transform:scale(1)}100%{opacity:1;transform:scale(1.1)}}
+.hero::after{content:'';position:absolute;top:0;left:0;width:100%;height:100%;
+background:
+  radial-gradient(circle at 20% 30%, rgba(212,160,23,0.15) 0%, transparent 25%),
+  radial-gradient(circle at 80% 70%, rgba(41,128,185,0.12) 0%, transparent 25%),
+  radial-gradient(circle at 50% 50%, rgba(212,160,23,0.08) 0%, transparent 30%),
+  radial-gradient(circle at 10% 80%, rgba(41,128,185,0.1) 0%, transparent 20%),
+  radial-gradient(circle at 90% 20%, rgba(212,160,23,0.1) 0%, transparent 20%);
+animation:heroLights 8s ease-in-out infinite alternate}
+@keyframes heroLights{0%{opacity:0.6;filter:blur(0px)}50%{opacity:1;filter:blur(2px)}100%{opacity:0.7;filter:blur(0px)}}
 .hero-content{position:relative;z-index:2;animation:fadeInUp 1s ease}
 .hero-badge{display:inline-block;padding:8px 20px;border:1px solid var(--gold);border-radius:30px;font-size:0.85rem;color:var(--gold);margin-bottom:1.5rem;animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(212,160,23,0.4)}50%{box-shadow:0 0 0 10px rgba(212,160,23,0)}}
@@ -35,14 +46,14 @@ a{text-decoration:none;color:inherit}
 .hero-btn:hover{transform:translateY(-3px);box-shadow:0 8px 35px rgba(212,160,23,0.5)}
 
 /* Sections */
-section{position:relative;z-index:2;padding:5rem 2rem}
+section{position:relative;z-index:1;padding:5rem 2rem}
 .section-title{text-align:center;font-size:2.2rem;font-weight:800;margin-bottom:1rem;color:var(--gold)}
 .section-sub{text-align:center;color:#aaa;margin-bottom:3rem;font-size:1rem}
 
 /* Services */
 .services{background:rgba(0,0,0,0.2)}
-.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;max-width:1100px;margin:0 auto}
-.service-card{background:var(--glass);border:1px solid rgba(212,160,23,0.15);border-radius:16px;padding:2.5rem 2rem;text-align:center;transition:all 0.4s;position:relative;overflow:hidden}
+.services-grid{display:flex;flex-wrap:wrap;gap:2rem;max-width:1100px;margin:0 auto;justify-content:center}
+.service-card{width:300px;flex-shrink:0;background:var(--glass);border:1px solid rgba(212,160,23,0.15);border-radius:16px;padding:2.5rem 2rem;text-align:center;transition:all 0.4s;position:relative;overflow:hidden}
 .service-card:hover{transform:translateY(-8px);border-color:var(--gold);box-shadow:0 15px 40px rgba(212,160,23,0.15)}
 .service-card::before{content:'';position:absolute;top:-50%;right:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(212,160,23,0.05) 0%,transparent 50%);transition:all 0.5s}
 .service-card:hover::before{top:-30%;right:-30%}
@@ -87,13 +98,79 @@ section{position:relative;z-index:2;padding:5rem 2rem}
 
 /* Mobile */
 @media(max-width:768px){
-  .hero h1{font-size:2.2rem}
-  .hero h2{font-size:1rem}
-  .navbar{padding:1rem}
-  .nav-links{gap:1rem;font-size:0.85rem}
-  .stats{gap:2rem}
-  .form-container{padding:2rem 1.5rem}
+  .hero h1{font-size:1.8rem}
+  .hero h2{font-size:0.9rem}
+  .navbar{padding:0.8rem 1rem;flex-wrap:wrap;justify-content:center;gap:0.5rem}
+  .nav-logo{font-size:1rem;text-align:center;width:100%}
+  .nav-links{gap:1.2rem;font-size:0.8rem;justify-content:center;width:100%}
+  .stats{gap:1.5rem}
+  .form-container{padding:1.5rem 1rem}
+  .services-grid{justify-content:center}
+  .service-card{width:90%;max-width:350px;padding:2rem 1.5rem}
 }
+
+/* Extra Animations */
+.hero-badge{background:linear-gradient(270deg,rgba(212,160,23,0.1),rgba(212,160,23,0.3),rgba(212,160,23,0.1));background-size:600% 100%;animation:pulse 2s infinite,shimmer 3s linear infinite}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+.service-icon{animation:float 3s ease-in-out infinite;display:inline-block}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.service-card:nth-child(1) .service-icon{animation-delay:0s}
+.service-card:nth-child(2) .service-icon{animation-delay:0.3s}
+.service-card:nth-child(3) .service-icon{animation-delay:0.6s}
+.service-card:nth-child(4) .service-icon{animation-delay:0.9s}
+.service-card:nth-child(5) .service-icon{animation-delay:1.2s}
+
+.service-card{animation:fadeInUp 0.8s ease both;transition:all 0.4s}
+.service-card:nth-child(1){animation-delay:0.1s}
+.service-card:nth-child(2){animation-delay:0.25s}
+.service-card:nth-child(3){animation-delay:0.4s}
+.service-card:nth-child(4){animation-delay:0.55s}
+.service-card:nth-child(5){animation-delay:0.7s}
+
+.service-card:hover{transform:translateY(-10px) scale(1.02);box-shadow:0 20px 50px rgba(212,160,23,0.2)}
+.service-card:hover .service-icon{animation:bounce 0.6s ease}
+@keyframes bounce{0%,100%{transform:translateY(0)}30%{transform:translateY(-15px)}50%{transform:translateY(-5px)}70%{transform:translateY(-10px)}}
+
+.stat{animation:fadeInUp 0.8s ease both}
+.stat:nth-child(1){animation-delay:0.2s}
+.stat:nth-child(2){animation-delay:0.4s}
+.stat:nth-child(3){animation-delay:0.6s}
+.stat:nth-child(4){animation-delay:0.8s}
+.stat-num{background:linear-gradient(135deg,var(--gold),var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:glow 2s ease-in-out infinite alternate}
+@keyframes glow{0%{filter:brightness(1)}100%{filter:brightness(1.3)}}
+
+.info-card{transition:all 0.4s;animation:fadeInUp 0.6s ease both}
+.info-card:nth-child(1){animation-delay:0.2s}
+.info-card:nth-child(2){animation-delay:0.4s}
+.info-card:nth-child(3){animation-delay:0.6s}
+.info-card:hover{transform:translateY(-5px) scale(1.05);box-shadow:0 10px 30px rgba(212,160,23,0.15);border-color:var(--gold)}
+.info-icon{display:inline-block;transition:all 0.3s}
+.info-card:hover .info-icon{transform:scale(1.3) rotate(10deg)}
+
+.form-group input,.form-group textarea,.form-group select{transition:all 0.4s}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{transform:scale(1.02);border-color:var(--gold);box-shadow:0 0 20px rgba(212,160,23,0.15)}
+
+.submit-btn{position:relative;overflow:hidden}
+.submit-btn::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent);transition:0.5s}
+.submit-btn:hover::after{left:100%}
+
+.hero-btn{position:relative;overflow:hidden}
+.hero-btn::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);animation:btnShine 3s infinite}
+@keyframes btnShine{0%{left:-100%}50%{left:100%}100%{left:100%}}
+
+.section-title{position:relative;display:inline-block}
+.section-title::after{content:'';position:absolute;bottom:-8px;right:0;width:0;height:3px;background:var(--gold);transition:width 1s ease;border-radius:2px}
+.section-title.visible::after{width:100%}
+
+.form-container{animation:fadeInUp 0.8s ease both;transition:all 0.3s}
+.form-container:hover{box-shadow:0 10px 40px rgba(212,160,23,0.1)}
+
+.hero-content > *{animation:fadeInUp 0.8s ease both}
+.hero-content > :nth-child(1){animation-delay:0.2s}
+.hero-content > :nth-child(2){animation-delay:0.5s}
+.hero-content > :nth-child(3){animation-delay:0.8s}
+.hero-content > :nth-child(4){animation-delay:1.1s}
 </style>
 </head>
 <body>
@@ -103,7 +180,7 @@ section{position:relative;z-index:2;padding:5rem 2rem}
 
 <!-- Navbar -->
 <nav class="navbar">
-  <div class="nav-logo">EM | مكتب إيمان</div>
+  <div class="nav-logo">الدمرداش للمحاسبة والاستشارات المهنية</div>
   <ul class="nav-links">
     <li><a href="#home">الرئيسية</a></li>
     <li><a href="#services">الخدمات</a></li>
@@ -115,7 +192,7 @@ section{position:relative;z-index:2;padding:5rem 2rem}
 <section class="hero" id="home">
   <div class="hero-content">
     <div class="hero-badge">✦ مكتب محاسبة وخدمات قانونية ✦</div>
-    <h1>إيمان ميرداش أحمد محمد</h1>
+    <h1>الدمرداش للمحاسبة والاستشارات المهنية</h1>
     <h2>تأسيس شركات • إقرارات ضريبية • خدمات محاسبية متكاملة</h2>
     <a href="#contact" class="hero-btn">احجز استشارتك الآن</a>
   </div>
@@ -138,7 +215,7 @@ section{position:relative;z-index:2;padding:5rem 2rem}
     <div class="service-card fade-in"><div class="service-icon">📋</div><h3>الإقرارات الضريبية</h3><p>إعداد وتقديم الإقرارات الضريبية الشهرية والسنوية وإقرارات القيمة المضافة</p></div>
     <div class="service-card fade-in"><div class="service-icon">📊</div><h3>المحاسبة والمراجعة</h3><p>إمساك الدفاتر المحاسبية وإعداد القوائم المالية والميزانيات للشركات</p></div>
     <div class="service-card fade-in"><div class="service-icon">📝</div><h3>عقود التعديل والتأسيس</h3><p>إعداد عقود تعديل الشركات، بيع وشراء الحصص، ومحاضر الجمعيات العمومية</p></div>
-    <div class="service-card fade-in"><div class="service-icon">🛂</div><h3>التأشيرات والإقامات</h3><p>استخراج وتجديد التأشيرات وتصاريح العمل والإقامات</p></div>
+    
     <div class="service-card fade-in"><div class="service-icon">💼</div><h3>دراسات الجدوى</h3><p>إعداد دراسات جدوى اقتصادية شاملة للمشروعات الجديدة</p></div>
   </div>
 </section>
@@ -170,8 +247,7 @@ section{position:relative;z-index:2;padding:5rem 2rem}
           <option value="إقرار ضريبي">إقرار ضريبي</option>
           <option value="قيمة مضافة">قيمة مضافة</option>
           <option value="عقد تعديل">عقد تعديل شركة</option>
-          <option value="تأشيرات">تأشيرات وإقامات</option>
-          <option value="دراسة جدوى">دراسة جدوى</option>
+                    <option value="دراسة جدوى">دراسة جدوى</option>
           <option value="محاسبة">محاسبة ومراجعة</option>
           <option value="أخرى">خدمة أخرى</option>
         </select>
@@ -186,15 +262,15 @@ section{position:relative;z-index:2;padding:5rem 2rem}
   </div>
 
   <div class="contact-info fade-in">
-    <div class="info-card"><div class="info-icon">📞</div><p><a href="tel:+201111174622">01111174622</a></p></div>
+    <div class="info-card"><div class="info-icon">📞</div><p><a href="tel:+201005534882">01005534882</a></p></div>
     <div class="info-card"><div class="info-icon">✉️</div><p><a href="mailto:eman.merdash4@gmail.com">eman.merdash4@gmail.com</a></p></div>
-    <div class="info-card"><div class="info-icon">💬</div><p><a href="https://wa.me/201111174622" target="_blank">واتساب</a></p></div>
+    <div class="info-card"><div class="info-icon">💬</div><p><a href="https://wa.me/201005534882" target="_blank">واتساب</a></p></div>
   </div>
 </section>
 
 <!-- Footer -->
 <div class="footer">
-  <p>© 2026 مكتب إيمان ميرداش - جميع الحقوق محفوظة</p>
+  <p>© 2026 الدمرداش للمحاسبة والاستشارات المهنية - جميع الحقوق محفوظة</p>
 </div>
 
 <script>
@@ -212,7 +288,7 @@ document.addEventListener('mousemove',function(e){mouseX=e.clientX;mouseY=e.clie
 
 function createNodes(){
   nodes=[];
-  var count=Math.min(Math.floor(W*H/12000),100);
+  var count=Math.min(Math.floor(W*H/7000),160);
   for(var i=0;i<count;i++){
     nodes.push({
       x:Math.random()*W,y:Math.random()*H,
@@ -309,7 +385,7 @@ animate();
 })();
 
 // Scroll animations
-var fades=document.querySelectorAll('.fade-in');
+var fades=document.querySelectorAll('.fade-in,.section-title');
 var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');}});},{threshold:0.1});
 fades.forEach(function(el){obs.observe(el);});
 
@@ -356,7 +432,7 @@ function submitForm(e){
   document.getElementById('successMsg').style.display='block';
   
   setTimeout(function(){
-    window.open('https://wa.me/201111174622?text='+msg,'_blank');
+    window.open('https://wa.me/201005534882?text='+msg,'_blank');
   },1500);
 }
 
